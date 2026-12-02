@@ -4,7 +4,9 @@ from functools import lru_cache
 
 from pathlib import Path
 
-from pydantic import field_validator
+from urllib.parse import urlparse
+
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # The JWT secret used when none is configured. Fine for a laptop demo, never for a
@@ -59,6 +61,15 @@ class Settings(BaseSettings):
             if url.startswith(prefix):
                 return "postgresql+psycopg://" + url[len(prefix):]
         return url
+
+    @model_validator(mode="after")
+    def _refuse_dev_secret_when_hosted(self) -> "Settings":
+        """Anyone can read DEV_JWT_SECRET in the public repo, so with it they could forge
+        logins. It is allowed only against a local database (Docker, laptop)."""
+        host = urlparse(self.database_url.replace("postgresql+psycopg", "postgresql", 1)).hostname
+        if self.jwt_secret == DEV_JWT_SECRET and host not in {None, "db", "localhost", "127.0.0.1", "::1"}:
+            raise ValueError("JWT_SECRET must be set to a private random value when the database is not local")
+        return self
 
     @property
     def provider(self) -> str:

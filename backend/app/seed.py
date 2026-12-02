@@ -41,7 +41,8 @@ DEMO_EMAIL, DEMO_PASSWORD = "demo@mintly.local", "Demo@1234"
 ADVANCED_EMAIL, ADVANCED_PASSWORD = "advanced@mintly.local", "Advanced@1234"
 ADMIN_EMAIL = "admin@mintly.local"
 # Locally the documented password. On a public site set SEED_ADMIN_PASSWORD to something private.
-ADMIN_PASSWORD = os.environ.get("SEED_ADMIN_PASSWORD", "Admin@1234")
+DOCUMENTED_ADMIN_PASSWORD = "Admin@1234"
+ADMIN_PASSWORD = os.environ.get("SEED_ADMIN_PASSWORD", DOCUMENTED_ADMIN_PASSWORD)
 
 STREAK_DAYS = 5
 
@@ -218,7 +219,14 @@ def _seed_advanced_student(db, user: User, content: ContentStore, today: date) -
         db.add(ActivityDay(user_id=user.id, day=today - timedelta(days=days_ago)))
 
 
+def _is_local_database() -> bool:
+    from urllib.parse import urlparse
+    return urlparse(get_settings().database_url.replace("+psycopg", "", 1)).hostname in {None, "db", "localhost", "127.0.0.1", "::1"}
+
+
 def seed() -> None:
+    if not _is_local_database() and ADMIN_PASSWORD == DOCUMENTED_ADMIN_PASSWORD:
+        raise SystemExit("Refusing to seed a non-local database with the documented admin password. Set SEED_ADMIN_PASSWORD first.")
     today = today_local()
     content = get_content()
     with SessionLocal() as db:
@@ -235,7 +243,8 @@ def seed() -> None:
     print("Seeded demo data:")
     print(f"  student   {DEMO_EMAIL} / {DEMO_PASSWORD}   (Level 1)")
     print(f"  student   {ADVANCED_EMAIL} / {ADVANCED_PASSWORD}   (all levels unlocked)")
-    print(f"  admin     {ADMIN_EMAIL} / {ADMIN_PASSWORD}")
+    shown = ADMIN_PASSWORD if ADMIN_PASSWORD == DOCUMENTED_ADMIN_PASSWORD else "(your SEED_ADMIN_PASSWORD)"
+    print(f"  admin     {ADMIN_EMAIL} / {shown}")
 
 
 if __name__ == "__main__":
