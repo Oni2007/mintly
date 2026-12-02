@@ -2,11 +2,18 @@
 
 from functools import lru_cache
 
+from pathlib import Path
+
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # The JWT secret used when none is configured. Fine for a laptop demo, never for a
 # real deployment. main.py logs a warning when this value is still in use.
 DEV_JWT_SECRET = "dev-only-secret-change-me"
+
+# The lessons live in backend/content/, next to the code, so they ship with the backend
+# everywhere: in Docker (/app/content) and in a Vercel deployment.
+DEFAULT_CONTENT_DIR = str(Path(__file__).resolve().parent.parent / "content")
 
 
 class Settings(BaseSettings):
@@ -36,9 +43,22 @@ class Settings(BaseSettings):
     embedding_cache_dir: str = "/models"
 
     # --- Content and misc -------------------------------------------------
-    content_dir: str = "/content"
+    content_dir: str = DEFAULT_CONTENT_DIR
+    # true: on start, run migrations and load lessons into pgvector (Docker, laptop).
+    # false: skip both (Vercel serverless). Run them once by hand instead; see README.
+    run_startup_tasks: bool = True
     app_timezone: str = "Asia/Kolkata"  # streak days follow the Indian calendar day
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_psycopg_driver(cls, url: str) -> str:
+        """Hosted databases (Neon, Vercel) hand out `postgres://...` URLs. SQLAlchemy
+        needs the driver named, so turn them into `postgresql+psycopg://...`."""
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                return "postgresql+psycopg://" + url[len(prefix):]
+        return url
 
     @property
     def provider(self) -> str:

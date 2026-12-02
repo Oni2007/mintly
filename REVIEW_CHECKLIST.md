@@ -19,7 +19,7 @@ How the "Checked so far" column was filled in: on 13 November 2026 each source p
 
 ## Lesson 1: Income and expenses
 
-File: `content/level1/01-income-and-expenses.md`
+File: `backend/content/level1/01-income-and-expenses.md`
 
 | Done | Key fact in the lesson | Source to check | Checked so far |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ File: `content/level1/01-income-and-expenses.md`
 
 ## Lesson 2: 50/30/20 budgeting
 
-File: `content/level1/02-budgeting-50-30-20.md`
+File: `backend/content/level1/02-budgeting-50-30-20.md`
 
 | Done | Key fact in the lesson | Source to check | Checked so far |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ File: `content/level1/02-budgeting-50-30-20.md`
 
 ## Lesson 3: Emergency fund
 
-File: `content/level1/03-emergency-fund.md`
+File: `backend/content/level1/03-emergency-fund.md`
 
 | Done | Key fact in the lesson | Source to check | Checked so far |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ File: `content/level1/03-emergency-fund.md`
 
 ## Lesson 4: Bank accounts and UPI
 
-File: `content/level1/04-bank-accounts-and-upi.md`
+File: `backend/content/level1/04-bank-accounts-and-upi.md`
 
 | Done | Key fact in the lesson | Source to check | Checked so far |
 | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ File: `content/level1/04-bank-accounts-and-upi.md`
 
 ## Lesson 5: Scams and fraud
 
-File: `content/level1/05-scams-and-fraud.md`
+File: `backend/content/level1/05-scams-and-fraud.md`
 
 | Done | Key fact in the lesson | Source to check | Checked so far |
 | --- | --- | --- | --- |
@@ -201,10 +201,10 @@ These eleven lessons were checked against web search results on 16 November 2026
 
 | Done | What to check | File |
 | --- | --- | --- |
-| [ ] | Placement quiz: 8 questions, each `correct` index points at the right option, each `topic` is a real lesson slug | `content/placement-quiz.yaml` |
-| [ ] | Level 1 quiz: 10 questions, two per lesson, each `correct` index is right | `content/level1-quiz.yaml` |
-| [ ] | Level 2 quiz: 10 questions, two per lesson, each `correct` index is right | `content/level2-quiz.yaml` |
-| [ ] | Level 3 quiz: 10 questions across six lessons, each `correct` index is right | `content/level3-quiz.yaml` |
+| [ ] | Placement quiz: 8 questions, each `correct` index points at the right option, each `topic` is a real lesson slug | `backend/content/placement-quiz.yaml` |
+| [ ] | Level 1 quiz: 10 questions, two per lesson, each `correct` index is right | `backend/content/level1-quiz.yaml` |
+| [ ] | Level 2 quiz: 10 questions, two per lesson, each `correct` index is right | `backend/content/level2-quiz.yaml` |
+| [ ] | Level 3 quiz: 10 questions across six lessons, each `correct` index is right | `backend/content/level3-quiz.yaml` |
 | [ ] | No question depends on a fact that is still "Not confirmed" above (placement Q8 uses 1930; level quiz Q8 uses "every bank must offer a BSBD account") | Both files |
 
 ## After you change a lesson

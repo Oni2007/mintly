@@ -1,4 +1,4 @@
-"""Reads lessons and quizzes from the content/ folder.
+"""Reads lessons and quizzes from the backend/content/ folder.
 
 A lesson file looks like this:
 

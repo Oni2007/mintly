@@ -4,7 +4,9 @@
 // as an "Authorization: Bearer ..." header. If the backend answers 401 (token
 // missing or expired) the stored token is cleared and the app returns to login.
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+// Local dev: the backend runs on its own port. A production build (Vercel) is served from
+// the same address as the API, which lives under /api, so the default is a relative path.
+const API_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? "/api" : "http://localhost:8000");
 const TOKEN_KEY = "mintly_token";
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);

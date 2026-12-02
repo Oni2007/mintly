@@ -41,12 +41,9 @@ services:
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
       TUTOR_MIN_SIMILARITY: ${TUTOR_MIN_SIMILARITY:-0.70}
       TUTOR_TRACE: ${TUTOR_TRACE:-false}
-      CONTENT_DIR: /content
       # The browser origin that is allowed to call this API.
       CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-5173},http://127.0.0.1:${FRONTEND_PORT:-5173}
     volumes:
-      # Lessons and quizzes. Edit a file, then: docker compose restart backend
-      - ./content:/content:ro
       # Backend source, so code edits apply after a restart without a rebuild.
       - ./backend:/app
     extra_hosts:

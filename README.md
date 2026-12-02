@@ -163,7 +163,7 @@ A test (`test_eval_set_meets_the_bar_at_the_configured_threshold`) fails if a co
 
 ## How to add a new lesson
 
-1. Copy an existing file in the level's folder, for example `content/level1/`, and rename it `NN-your-slug.md` (for example `06-saving-goals.md`). The part after the number becomes the lesson's address: `/lessons/saving-goals`. Slugs must be unique across all levels.
+1. Copy an existing file in the level's folder, for example `backend/content/level1/`, and rename it `NN-your-slug.md` (for example `06-saving-goals.md`). The part after the number becomes the lesson's address: `/lessons/saving-goals`. Slugs must be unique across all levels.
 2. Edit the frontmatter at the top:
    - `title`, `level`, `order` (position in the level), `summary` (one line)
    - `status`: `draft` hides the lesson from students and from the tutor; `published` shows it
@@ -181,7 +181,7 @@ A test (`test_eval_set_meets_the_bar_at_the_configured_threshold`) fails if a co
 
 Only changed lessons are re-embedded. The backend stores a hash of each lesson file and skips files whose hash is the same.
 
-To add a level: add it to `content/levels.yaml`, create `content/level4/` with lesson files and `content/level4-quiz.yaml`, and restart the backend. Passing Level 3 then unlocks Level 4 instead of completing the course. No code changes are needed.
+To add a level: add it to `backend/content/levels.yaml`, create `backend/content/level4/` with lesson files and `backend/content/level4-quiz.yaml`, and restart the backend. Passing Level 3 then unlocks Level 4 instead of completing the course. No code changes are needed.
 
 ## Tests
 
@@ -228,7 +228,7 @@ To use a browser you already have instead of downloading one, set `PW_CHANNEL` t
 ├── Makefile                    shortcuts: make up, seed, test, eval
 ├── PLAN.md  DEMO.md  REVIEW_CHECKLIST.md
 │
-├── content/                    all lesson and quiz text (no code)
+├── (backend/content/ below)    all lesson and quiz text (no code)
 │   ├── levels.yaml             the three levels
 │   ├── placement-quiz.yaml
 │   ├── level1-quiz.yaml  level2-quiz.yaml  level3-quiz.yaml

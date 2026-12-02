@@ -12,6 +12,7 @@ Safe to run again: these accounts are deleted and rebuilt from scratch each time
 Other accounts are never touched.
 """
 
+import os
 from datetime import date, timedelta
 
 from sqlalchemy import delete, select
@@ -38,7 +39,9 @@ from app.timeutil import today_local
 
 DEMO_EMAIL, DEMO_PASSWORD = "demo@mintly.local", "Demo@1234"
 ADVANCED_EMAIL, ADVANCED_PASSWORD = "advanced@mintly.local", "Advanced@1234"
-ADMIN_EMAIL, ADMIN_PASSWORD = "admin@mintly.local", "Admin@1234"
+ADMIN_EMAIL = "admin@mintly.local"
+# Locally the documented password. On a public site set SEED_ADMIN_PASSWORD to something private.
+ADMIN_PASSWORD = os.environ.get("SEED_ADMIN_PASSWORD", "Admin@1234")
 
 STREAK_DAYS = 5
 

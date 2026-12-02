@@ -52,8 +52,11 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     if settings.jwt_secret == DEV_JWT_SECRET:
         logger.warning("JWT_SECRET is the built-in development value. Set your own in .env.")
-    run_migrations()
-    load_lessons()
+    if settings.run_startup_tasks:
+        run_migrations()
+        load_lessons()
+    else:
+        logger.info("RUN_STARTUP_TASKS=false: skipping migrations and lesson loading")
     logger.info(
         "Tutor ready. LLM provider: %s, model: %s, minimum similarity: %.3f",
         settings.provider,

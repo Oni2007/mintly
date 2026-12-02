@@ -19,8 +19,8 @@ Each phase ends with "run it, test it, fix it" before the next one starts.
 
 ## Phase 1: Content
 
-- Five Level 1 lessons in `content/level1/NN-slug.md` (frontmatter + sections + quiz)
-- `content/placement-quiz.yaml`, `content/level1-quiz.yaml`, `content/levels.yaml`
+- Five Level 1 lessons in `backend/content/level1/NN-slug.md` (frontmatter + sections + quiz)
+- `backend/content/placement-quiz.yaml`, `backend/content/level1-quiz.yaml`, `backend/content/levels.yaml`
 - `REVIEW_CHECKLIST.md` listing every key fact to verify
 
 ## Phase 2: Backend foundation

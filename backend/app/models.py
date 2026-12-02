@@ -43,7 +43,7 @@ class User(Base):
 
 
 class Lesson(Base):
-    """Lesson metadata. The lesson text itself lives in content/levelN/*.md."""
+    """Lesson metadata. The lesson text itself lives in backend/content/levelN/*.md."""
 
     __tablename__ = "lessons"
 
