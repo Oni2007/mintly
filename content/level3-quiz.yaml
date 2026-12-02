@@ -1,0 +1,111 @@
+# Level 3 quiz. Level 3 is the final level, so scoring 70% or higher
+# completes the course.
+#
+# `lesson` is the slug of the lesson a question comes from. The result screen
+# uses it to tell the student which lesson to revise.
+# `correct` is the zero-based index of the right option.
+
+title: "Level 3 quiz: Growing money"
+level: 3
+description: "Ten questions across all six lessons. Score 70% or more to complete the course."
+
+questions:
+  - lesson: stocks-and-funds
+    question: "Meena buys 20 shares at ₹150 each. The price falls to ₹120. What are her shares worth now?"
+    options:
+      - "₹3,000"
+      - "₹2,400"
+      - "₹600"
+      - "₹3,600"
+    correct: 1
+    explanation: "20 × ₹120 = ₹2,400. She paid ₹3,000, so she is down ₹600."
+
+  - lesson: stocks-and-funds
+    question: "What does an index fund do?"
+    options:
+      - "It guarantees a fixed return"
+      - "It invests only in one company"
+      - "It lends money to students"
+      - "It copies a market index such as the Nifty 50"
+    correct: 3
+    explanation: "An index fund holds the companies in an index, in the same proportions, usually at a low cost."
+
+  - lesson: sip
+    question: "A ₹2,000 SIP buys units at an NAV of ₹25. How many units is that?"
+    options:
+      - "80"
+      - "50"
+      - "25"
+      - "125"
+    correct: 0
+    explanation: "₹2,000 ÷ ₹25 = 80 units."
+
+  - lesson: sip
+    question: "Someone says, \"A SIP always gives 12% a year.\" What is wrong with that?"
+    options:
+      - "Nothing, it is correct"
+      - "The real figure is always 15%"
+      - "A SIP is only a method of investing, and it cannot guarantee any return"
+      - "SIPs are not allowed in India"
+    correct: 2
+    explanation: "The result depends on the fund, whose value can rise or fall. No SIP return is guaranteed."
+
+  - lesson: diversification
+    question: "Why does holding ten companies in ten different sectors lower your risk compared with holding one?"
+    options:
+      - "It removes all risk"
+      - "One company's failure affects only a small part of your money"
+      - "It guarantees a profit"
+      - "It makes the market stop falling"
+    correct: 1
+    explanation: "Spreading money means a single failure is a small dent. Market-wide falls still affect you."
+
+  - lesson: inflation
+    question: "Something costs ₹200 today. With 5% inflation, about what will it cost next year?"
+    options:
+      - "₹190"
+      - "₹200"
+      - "₹205"
+      - "₹210"
+    correct: 3
+    explanation: "₹200 × 1.05 = ₹210."
+
+  - lesson: inflation
+    question: "A deposit pays 7% a year and inflation is 5%. What is the real return, roughly?"
+    options:
+      - "About 2%"
+      - "About 12%"
+      - "About 35%"
+      - "About −2%"
+    correct: 0
+    explanation: "Real return is roughly the interest rate minus inflation: 7% − 5% = 2%."
+
+  - lesson: goal-planning
+    question: "A goal costs ₹36,000 and you have 9 months. What is the monthly amount?"
+    options:
+      - "₹3,600"
+      - "₹9,000"
+      - "₹4,000"
+      - "₹3,000"
+    correct: 2
+    explanation: "₹36,000 ÷ 9 = ₹4,000 a month."
+
+  - lesson: spotting-bad-advice
+    question: "Which of these is a red flag in investment advice?"
+    options:
+      - "A clear explanation of the risks"
+      - "A promise of guaranteed high returns"
+      - "A SEBI registration number that you verified yourself"
+      - "Being told to take your time"
+    correct: 1
+    explanation: "No genuine market investment can guarantee high returns. The other three are good signs."
+
+  - lesson: spotting-bad-advice
+    question: "Where do you complain about a SEBI-regulated adviser or broker?"
+    options:
+      - "The SCORES portal"
+      - "The EPFO website"
+      - "Your college office"
+      - "The Vidya Lakshmi portal"
+    correct: 0
+    explanation: "SCORES is SEBI's complaints system for the entities it regulates."

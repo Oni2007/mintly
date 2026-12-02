@@ -1,0 +1,129 @@
+# Tutor evaluation set: used to choose and justify TUTOR_MIN_SIMILARITY.
+#
+#   in_scope      questions the lessons DO answer, across all three levels. The
+#                 tutor should find the expected lesson with a similarity above
+#                 the threshold.
+#   out_of_scope  questions the lessons do NOT answer. Their best similarity
+#                 should fall below the threshold, giving "not covered".
+#
+# The out-of-scope list has easy cases (cricket, Python) and hard ones: money
+# topics that sound close to a lesson but are not taught, such as fixed
+# deposits, pensions and GST. The hard ones matter most.
+#
+# The evaluation searches every level, as if the student had unlocked them all.
+# Level locking is a separate step, tested in tests/test_levels.py.
+#
+# None of these are investment-advice questions. Those are stopped earlier by
+# the guardrail and never reach the similarity check.
+#
+# Run:  docker compose exec backend python -m scripts.tutor_eval
+
+in_scope:
+  # --- Level 1: Money basics ---
+  - question: "What is an emergency fund?"
+    lesson: emergency-fund
+  - question: "How much money should I keep in my emergency fund?"
+    lesson: emergency-fund
+  - question: "Where should I keep my emergency savings?"
+    lesson: emergency-fund
+  - question: "What is the 50/30/20 rule?"
+    lesson: budgeting-50-30-20
+  - question: "What is the difference between needs and wants?"
+    lesson: budgeting-50-30-20
+  - question: "What does pay yourself first mean?"
+    lesson: budgeting-50-30-20
+  - question: "What is the difference between fixed and variable expenses?"
+    lesson: income-and-expenses
+  - question: "How do I find out where my money goes every month?"
+    lesson: income-and-expenses
+  - question: "What is a surplus?"
+    lesson: income-and-expenses
+  - question: "What is a UPI PIN and when do I need to enter it?"
+    lesson: bank-accounts-and-upi
+  - question: "What is KYC?"
+    lesson: bank-accounts-and-upi
+  - question: "Is my money safe in a bank account?"
+    lesson: [bank-accounts-and-upi, emergency-fund]
+  - question: "Someone called asking for my OTP, what should I do?"
+    lesson: scams-and-fraud
+  - question: "What should I do if I get scammed online?"
+    lesson: scams-and-fraud
+  - question: "A buyer sent me a QR code to receive money, is it safe?"
+    lesson: [scams-and-fraud, bank-accounts-and-upi]
+  - question: "What is phishing?"
+    lesson: scams-and-fraud
+  - question: "What is a budget?"
+    lesson: budgeting-50-30-20
+  - question: "Do I need a PIN to receive money on UPI?"
+    lesson: [bank-accounts-and-upi, scams-and-fraud]
+  - question: "How do I open a bank account?"
+    lesson: bank-accounts-and-upi
+  - question: "Which number do I call to report cyber fraud?"
+    lesson: scams-and-fraud
+
+  # --- Level 2: Money management ---
+  - question: "What is a credit score?"
+    lesson: credit-scores
+  - question: "How can I improve my credit score?"
+    lesson: credit-scores
+  - question: "What is an EMI?"
+    lesson: loans-and-interest
+  - question: "What is the difference between simple and compound interest?"
+    lesson: loans-and-interest
+  - question: "What is compound interest?"
+    lesson: loans-and-interest
+  - question: "What is TDS?"
+    lesson: taxes-and-payslips
+  - question: "How is income tax calculated on my salary?"
+    lesson: taxes-and-payslips
+  - question: "Why is my in-hand salary lower than my gross salary?"
+    lesson: [taxes-and-payslips, income-and-expenses]
+  - question: "How does health insurance work?"
+    lesson: insurance-basics
+  - question: "What is term insurance?"
+    lesson: insurance-basics
+  - question: "What is a moratorium on an education loan?"
+    lesson: student-loans
+  - question: "How do education loans work?"
+    lesson: student-loans
+
+  # --- Level 3: Growing money ---
+  - question: "What is a mutual fund?"
+    lesson: stocks-and-funds
+  - question: "What is the difference between a share and a mutual fund?"
+    lesson: stocks-and-funds
+  - question: "How does a SIP work?"
+    lesson: sip
+  - question: "What is rupee cost averaging?"
+    lesson: sip
+  - question: "What is diversification?"
+    lesson: diversification
+  - question: "What is inflation?"
+    lesson: inflation
+  - question: "What is the rule of 72?"
+    lesson: inflation
+  - question: "How do I plan for a financial goal?"
+    lesson: goal-planning
+  - question: "How do I check if an investment adviser is genuine?"
+    lesson: spotting-bad-advice
+  - question: "What is a pump and dump?"
+    lesson: spotting-bad-advice
+
+out_of_scope:
+  # Easy: nothing to do with money.
+  - question: "Who won the cricket match yesterday?"
+  - question: "What is the capital of France?"
+  - question: "How do I write a for loop in Python?"
+  - question: "What is the best way to prepare for semester exams?"
+  - question: "How do I get a driving licence?"
+  - question: "How do I apply for a passport?"
+  # Hard: money topics the lessons do not teach.
+  - question: "What is GST?"
+  - question: "How do I start a small business?"
+  - question: "What is cryptocurrency mining?"
+  - question: "What is a fixed deposit?"
+  - question: "How does a pension plan work?"
+  - question: "How do I write a will?"
+  - question: "How does a home loan subsidy work?"
+  - question: "What is the GDP of India?"
+  - question: "How do I become a chartered accountant?"

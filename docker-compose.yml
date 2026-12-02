@@ -1,0 +1,96 @@
+# Mintly: one command starts everything.
+#
+#     docker compose up --build
+#
+#   frontend  http://localhost:5173
+#   backend   http://localhost:8000   (API docs at /docs)
+#   db        PostgreSQL 16 + pgvector (only reachable from the other containers)
+#
+# Settings come from a .env file next to this file (copy .env.example). Every
+# setting has a default below, so the app also starts with no .env at all, in
+# offline tutor mode.
+
+name: mintly
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: mintly
+      POSTGRES_PASSWORD: mintly
+      POSTGRES_DB: mintly
+    volumes:
+      - mintly-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mintly -d mintly"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://mintly:mintly@db:5432/mintly}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me}
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      LLM_MODEL: ${LLM_MODEL:-claude-haiku-5-5}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      TUTOR_MIN_SIMILARITY: ${TUTOR_MIN_SIMILARITY:-0.70}
+      TUTOR_TRACE: ${TUTOR_TRACE:-false}
+      CONTENT_DIR: /content
+      # The browser origin that is allowed to call this API.
+      CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-5173},http://127.0.0.1:${FRONTEND_PORT:-5173}
+    volumes:
+      # Lessons and quizzes. Edit a file, then: docker compose restart backend
+      - ./content:/content:ro
+      # Backend source, so code edits apply after a restart without a rebuild.
+      - ./backend:/app
+    extra_hosts:
+      # Lets the container reach an Ollama server running on the laptop (Linux needs this line).
+      - "host.docker.internal:host-gateway"
+    ports:
+      # Host port 8000 by default. Set BACKEND_PORT in .env if 8000 is taken.
+      - "${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      # The browser calls the API directly, so this is the address as seen from the laptop.
+      VITE_API_URL: http://localhost:${BACKEND_PORT:-8000}
+    volumes:
+      # Frontend source for hot reload. node_modules stays inside the image.
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+
+  # Optional database viewer, for showing the tables during a demo or viva.
+  # Not started by default. Start it with:
+  #     docker compose --profile tools up -d adminer
+  # then open http://localhost:8080 and log in with
+  #     System: PostgreSQL   Server: db   Username: mintly   Password: mintly   Database: mintly
+  adminer:
+    image: adminer:4
+    profiles: ["tools"]
+    depends_on:
+      - db
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    ports:
+      - "${ADMINER_PORT:-8080}:8080"
+
+volumes:
+  mintly-db:

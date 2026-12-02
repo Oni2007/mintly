@@ -1,0 +1,25 @@
+# The three levels shown on the Learn page.
+#
+# Each level's lessons come from the Markdown files in content/levelN/, and its
+# quiz from content/levelN-quiz.yaml. Scoring 70% on a level's quiz unlocks the
+# next level. The last level here is the end of the course.
+#
+# To add Level 4: add an entry below, create content/level4/*.md and
+# content/level4-quiz.yaml, and restart the backend. A level with
+# `built: false` is shown as "Coming soon" with its `planned_topics`.
+
+levels:
+  - level: 1
+    title: "Money basics"
+    description: "Income, budgeting, safety nets, banking and staying safe from scams."
+    built: true
+
+  - level: 2
+    title: "Money management"
+    description: "Borrowing, taxes and protection."
+    built: true
+
+  - level: 3
+    title: "Growing money"
+    description: "How investing works, explained without the hype."
+    built: true

@@ -1,0 +1,110 @@
+# Level 1 quiz. Scoring 70% or higher unlocks Level 2.
+#
+# `lesson` is the slug of the lesson a question comes from. The result screen
+# uses it to tell the student which lesson to revise.
+# `correct` is the zero-based index of the right option.
+
+title: "Level 1 quiz: Money basics"
+level: 1
+description: "Ten questions across all five lessons. Score 70% or more to unlock Level 2."
+
+questions:
+  - lesson: income-and-expenses
+    question: "Sana's in-hand stipend is ₹15,000. Her expenses this month add up to ₹13,200. What is her surplus?"
+    options:
+      - "₹1,800"
+      - "₹2,800"
+      - "₹13,200"
+      - "₹28,200"
+    correct: 0
+    explanation: "₹15,000 − ₹13,200 = ₹1,800."
+
+  - lesson: income-and-expenses
+    question: "Which amount should you use when you plan your month?"
+    options:
+      - "Your gross pay before deductions"
+      - "Your in-hand (net) income"
+      - "The amount you hope to earn"
+      - "Your friend's income"
+    correct: 1
+    explanation: "Only the in-hand amount actually reaches your account, so plan with that."
+
+  - lesson: budgeting-50-30-20
+    question: "Dev gets ₹12,000 a month. Using the 50/30/20 rule, how much should he plan to save?"
+    options:
+      - "₹1,200"
+      - "₹6,000"
+      - "₹3,600"
+      - "₹2,400"
+    correct: 3
+    explanation: "20% of ₹12,000 is ₹2,400."
+
+  - lesson: budgeting-50-30-20
+    question: "Which of these is a want, not a need?"
+    options:
+      - "Hostel rent"
+      - "A bus pass to college"
+      - "Ordering food delivery on weekends"
+      - "Exam fees"
+    correct: 2
+    explanation: "Food delivery is a choice. You could skip it without harming your health or studies."
+
+  - lesson: emergency-fund
+    question: "Which three questions decide whether to use your emergency fund?"
+    options:
+      - "Is it cheap, fun and popular?"
+      - "Is it on sale, limited and new?"
+      - "Is it unexpected, necessary and urgent?"
+      - "Is it big, small or medium?"
+    correct: 2
+    explanation: "Use the fund only when a cost is unexpected, necessary and urgent."
+
+  - lesson: emergency-fund
+    question: "Why should an emergency fund NOT be kept in shares?"
+    options:
+      - "Shares are illegal for students"
+      - "Its value could fall just when you need the money"
+      - "Banks do not allow it"
+      - "Shares never earn anything"
+    correct: 1
+    explanation: "An emergency fund must be safe and easy to reach. Share prices can drop on the day you need the cash."
+
+  - lesson: bank-accounts-and-upi
+    question: "What is the difference between a UPI ID and a UPI PIN?"
+    options:
+      - "They are the same thing"
+      - "The ID is secret and the PIN is public"
+      - "The ID is your payment address and the PIN is the secret that approves a payment"
+      - "The PIN is used only to receive money"
+    correct: 2
+    explanation: "Share your UPI ID freely so people can pay you. Never share your PIN."
+
+  - lesson: bank-accounts-and-upi
+    question: "Which savings account has no minimum balance requirement and must be offered by every bank?"
+    options:
+      - "A premium salary account"
+      - "A current account"
+      - "A fixed deposit"
+      - "A Basic Savings Bank Deposit (BSBD) account"
+    correct: 3
+    explanation: "A BSBD account has no minimum balance requirement."
+
+  - lesson: scams-and-fraud
+    question: "What are the three steps that almost every scam uses?"
+    options:
+      - "A story, pressure and an action"
+      - "A form, a fee and a receipt"
+      - "A bank, a branch and a manager"
+      - "A login, a logout and a reset"
+    correct: 0
+    explanation: "A story to hook you, pressure to stop you thinking, and an action that costs you money."
+
+  - lesson: scams-and-fraud
+    question: "You get a WhatsApp message with a link: \"Your parcel is on hold, pay ₹25 to release it.\" What is the safest response?"
+    options:
+      - "Pay, because ₹25 is a small amount"
+      - "Open the link and enter your card details"
+      - "Forward it to your friends"
+      - "Do not click. Check on the courier's official app or website"
+    correct: 3
+    explanation: "This is phishing. The page steals your card details. Always check through the official app or website."

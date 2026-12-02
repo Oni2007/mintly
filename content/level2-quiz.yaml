@@ -1,0 +1,110 @@
+# Level 2 quiz. Scoring 70% or higher unlocks Level 3.
+#
+# `lesson` is the slug of the lesson a question comes from. The result screen
+# uses it to tell the student which lesson to revise.
+# `correct` is the zero-based index of the right option.
+
+title: "Level 2 quiz: Money management"
+level: 2
+description: "Ten questions across all five lessons. Score 70% or more to unlock Level 3."
+
+questions:
+  - lesson: credit-scores
+    question: "Which of these is NOT used to calculate your credit score?"
+    options:
+      - "Whether you pay your bills on time"
+      - "How much of your credit limit you use"
+      - "Your bank balance"
+      - "How many loans you applied for recently"
+    correct: 2
+    explanation: "Your income, savings and bank balance are not part of the score. It is built from your borrowing and repayment record."
+
+  - lesson: credit-scores
+    question: "Riya's card limit is ₹60,000. As a rule of thumb, about how much should her monthly spending stay under?"
+    options:
+      - "₹18,000"
+      - "₹48,000"
+      - "₹60,000"
+      - "₹54,000"
+    correct: 0
+    explanation: "A common rule of thumb is to keep utilisation below about 30%. 30% of ₹60,000 is ₹18,000."
+
+  - lesson: loans-and-interest
+    question: "You borrow ₹20,000 at 12% simple interest per year for 3 years. How much interest do you pay?"
+    options:
+      - "₹2,400"
+      - "₹4,800"
+      - "₹6,000"
+      - "₹7,200"
+    correct: 3
+    explanation: "₹20,000 × 12% × 3 = ₹7,200."
+
+  - lesson: loans-and-interest
+    question: "What must a lender give you before you sign a retail loan, showing the APR and all fees?"
+    options:
+      - "A credit report"
+      - "A Key Facts Statement"
+      - "A payslip"
+      - "A PAN card"
+    correct: 1
+    explanation: "The Key Facts Statement is a short standard summary of the loan's APR, fees and repayment schedule."
+
+  - lesson: taxes-and-payslips
+    question: "Gross salary is ₹30,000. Deductions are PF ₹1,800, professional tax ₹200 and TDS ₹500. What is the net salary?"
+    options:
+      - "₹28,000"
+      - "₹27,500"
+      - "₹32,500"
+      - "₹28,200"
+    correct: 1
+    explanation: "₹30,000 − (₹1,800 + ₹200 + ₹500) = ₹27,500."
+
+  - lesson: taxes-and-payslips
+    question: "You move into a higher tax slab. What happens?"
+    options:
+      - "Your whole income is taxed at the higher rate"
+      - "You stop paying tax"
+      - "Only the part of your income inside the higher slab is taxed at the higher rate"
+      - "Your PF is cancelled"
+    correct: 2
+    explanation: "Each slab's rate applies only to the income inside that slab."
+
+  - lesson: insurance-basics
+    question: "Which statement about insurance is true?"
+    options:
+      - "It is mainly a way to earn returns"
+      - "A year with no claim means the premium was wasted"
+      - "You should hide health problems to get a lower premium"
+      - "It protects you from a loss too large for an emergency fund"
+    correct: 3
+    explanation: "Insurance is protection against large losses. A claim-free year still bought you a year of cover."
+
+  - lesson: insurance-basics
+    question: "In a cashless health claim, who pays the hospital?"
+    options:
+      - "The insurer settles the bill directly with a network hospital"
+      - "You pay everything and are never paid back"
+      - "Your college pays"
+      - "The government pays"
+    correct: 0
+    explanation: "In a cashless claim the insurer pays the network hospital directly. You pay only for items the policy excludes."
+
+  - lesson: student-loans
+    question: "During the moratorium on an education loan, what usually happens to interest?"
+    options:
+      - "It is cancelled"
+      - "It is refunded"
+      - "It keeps adding up"
+      - "It is paid by the college"
+    correct: 2
+    explanation: "The moratorium pauses EMIs, not interest. Unpaid interest is added to what you owe."
+
+  - lesson: student-loans
+    question: "What should you look for before taking an education loan?"
+    options:
+      - "The largest loan any bank will give"
+      - "Scholarships you are eligible for, because they are not repaid"
+      - "A loan app with no paperwork"
+      - "A lender that refuses to state its fees"
+    correct: 1
+    explanation: "A scholarship is not repaid. Check for scholarships first, then borrow only the gap."

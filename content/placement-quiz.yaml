@@ -1,0 +1,91 @@
+# Onboarding placement quiz.
+#
+# Each question belongs to one Level 1 lesson through `topic` (the lesson slug).
+# A topic counts as "already known" only when EVERY question for that topic is
+# answered correctly. The student can then choose to skip that lesson.
+#
+# `correct` is the zero-based index of the right option.
+
+title: "Placement quiz"
+description: "Eight quick questions to find the best place for you to start. Not sure about one? Pick \"I'm not sure\" instead of guessing."
+
+questions:
+  - topic: income-and-expenses
+    question: "You get ₹9,000 this month and spend ₹9,500. What is the ₹500 called?"
+    options:
+      - "A surplus"
+      - "A deficit"
+      - "Interest"
+      - "Income"
+    correct: 1
+    explanation: "Spending more than your income leaves a shortfall, which is called a deficit."
+
+  - topic: income-and-expenses
+    question: "Which of these is a variable expense?"
+    options:
+      - "Monthly hostel rent"
+      - "A yearly college fee"
+      - "A fixed phone plan"
+      - "Eating out with friends"
+    correct: 3
+    explanation: "Eating out changes from month to month, so it is a variable expense. The others stay about the same."
+
+  - topic: budgeting-50-30-20
+    question: "In the 50/30/20 rule, what are the three parts, in order?"
+    options:
+      - "Needs, wants, savings"
+      - "Savings, needs, wants"
+      - "Rent, food, travel"
+      - "Wants, needs, loans"
+    correct: 0
+    explanation: "About 50% for needs, 30% for wants and 20% for savings."
+
+  - topic: budgeting-50-30-20
+    question: "\"Pay yourself first\" means..."
+    options:
+      - "Buy what you want before paying bills"
+      - "Take a loan before the month starts"
+      - "Move your savings aside as soon as money arrives"
+      - "Pay your friends back first"
+    correct: 2
+    explanation: "Saving first, on the day money arrives, works better than saving whatever is left at the end."
+
+  - topic: emergency-fund
+    question: "Which of these is a good use of an emergency fund?"
+    options:
+      - "Concert tickets"
+      - "A sudden medical bill"
+      - "A festival sale"
+      - "A new gaming console"
+    correct: 1
+    explanation: "An emergency fund is for costs that are unexpected, necessary and urgent."
+
+  - topic: bank-accounts-and-upi
+    question: "A friend wants to send you ₹500 by UPI. What do you need to do?"
+    options:
+      - "Enter your UPI PIN"
+      - "Share the OTP you receive"
+      - "Scan a QR code and enter your PIN"
+      - "Share your UPI ID and wait"
+    correct: 3
+    explanation: "Receiving money never needs a PIN, an OTP or a scan. You only share your UPI ID."
+
+  - topic: scams-and-fraud
+    question: "A caller from \"the bank\" says your KYC has expired and asks for the OTP on your phone. What is this?"
+    options:
+      - "A normal bank process"
+      - "A scam"
+      - "A free service"
+      - "A government rule"
+    correct: 1
+    explanation: "Banks never ask for an OTP on a call. This is a common fraud called vishing."
+
+  - topic: scams-and-fraud
+    question: "Which number is the national helpline for reporting online financial fraud in India?"
+    options:
+      - "100"
+      - "1800"
+      - "1930"
+      - "139"
+    correct: 2
+    explanation: "1930 is the national cyber crime helpline."
